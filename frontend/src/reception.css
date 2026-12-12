@@ -1,0 +1,90 @@
+/* reception desk + test bench — uses the tokens in styles.css; red (--bad) is reserved for escalations */
+
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; margin-bottom: 16px }
+@media (max-width: 1100px) { .desk { grid-template-columns: minmax(0, 1fr) } }
+
+.callpanel { padding: 0; display: flex; flex-direction: column; min-height: 620px; overflow: hidden; margin-bottom: 0 }
+.callpanel .convo-empty { min-height: 560px }
+.callhead { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); flex-wrap: wrap }
+.callhead b { font-weight: 600 } .callhead select { width: auto; min-height: 34px; padding: 4px 10px }
+
+.micpill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--surface-3); color: var(--ink-2) }
+.micpill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted) }
+.micpill.listening { background: var(--ok-50); color: var(--ok) } .micpill.listening .dot { background: var(--ok); animation: sos-ring 1.4s infinite }
+.micpill.speaking { background: var(--accent-50); color: var(--accent-text) } .micpill.speaking .dot { background: var(--accent) }
+.micpill.thinking .dot { background: var(--warn) } .micpill.error, .micpill.unsupported { background: var(--warn-50); color: var(--warn) }
+
+.stages { display: flex; gap: 6px; list-style: none; margin: 0; padding: 12px 18px; border-bottom: 1px solid var(--line); overflow-x: auto; counter-reset: st }
+.stages li { counter-increment: st; flex: 1; min-width: 92px; text-align: center; font-size: 12.5px; font-weight: 600; padding: 6px 8px; border-radius: 10px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); transition: all .3s var(--ease) }
+.stages li::before { content: counter(st) "  "; opacity: .6 }
+.stages li.done { background: var(--accent-50); color: var(--accent-text); border-color: var(--accent-100) }
+.stages li.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: var(--shadow); animation: pop .3s var(--ease) both }
+.stages li.alt { background: var(--warn-50); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, transparent) } .stages li.alt::before { content: "" }
+
+.escbar { display: flex; align-items: flex-start; gap: 12px; padding: 12px 18px; background: var(--bad-50); color: var(--bad); border-bottom: 1px solid color-mix(in srgb, var(--bad) 25%, transparent); font-size: 14px; animation: drop .3s var(--ease) both }
+.escbar .sosdot { margin-top: 5px } .escbar b { font-weight: 700 }
+
+.callpanel .msgs { min-height: 300px; max-height: 460px }
+.bubble.cut { box-shadow: inset 0 0 0 2px var(--bad) } .bubble.mine.cut { background: var(--bad); color: #fff }
+.callpanel .bubble.mine .who { color: color-mix(in srgb, var(--on-accent) 80%, transparent) } .callpanel .bubble.mine.cut .who { color: #fff }
+.cuttag { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-top: 4px; opacity: .9 }
+.bubble.live { opacity: .7; font-style: italic; animation: none } .bubble.live::after { content: " ▍"; animation: blink 1s steps(2) infinite }
+@keyframes blink { 50% { opacity: 0 } }
+
+.turnmeta { font-size: 12px; padding: 6px 18px; border-top: 1px dashed var(--line) }
+.turnmeta code, .bench-table code, .detail code, .hcard code { font-size: 11.5px; padding: 1px 6px; border-radius: 6px; background: var(--surface-3); margin-left: 4px }
+code.bad { background: var(--bad-50); color: var(--bad) }
+.samples { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 14px 0 } .samples .chip { font-size: 12px; padding: 4px 10px; font-weight: 500 }
+.callpanel .composer input { flex: 1 }
+
+.failswitch { display: flex; flex-direction: column; gap: 6px; padding: 12px 18px 16px; border-top: 1px solid var(--line); background: var(--surface-2) }
+.failswitch b { font-size: 13px } .failswitch .muted { font-size: 12.5px } .failswitch .row { gap: 8px; flex-wrap: wrap }
+.switch { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); font-size: 12.5px; font-weight: 600; cursor: pointer; margin: 0; color: var(--ink-2) }
+.switch input { width: auto; min-height: 0; margin: 0; accent-color: var(--bad) }
+.switch.on { background: var(--bad-50); color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, transparent) }
+
+/* handoff cards */
+.handoffs { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px }
+.handoffs h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 2px } .handoffs .empty { background: var(--surface) }
+.count { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--bad); color: #fff; font-size: 12px; display: grid; place-items: center }
+.hcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); font-size: 13.5px; animation: rise .35s var(--ease) both }
+.hcard.emergency { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); background: color-mix(in srgb, var(--bad) 5%, var(--surface)); animation: rise .35s var(--ease) both, flash 1s 3 }
+.hcard.urgent { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); background: color-mix(in srgb, var(--warn) 4%, var(--surface)) }
+@keyframes flash { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--bad) 30%, transparent) } }
+.hcard header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px } .hcard header b { flex: 1 } .hcard header small { color: var(--muted) }
+.hcard blockquote { margin: 6px 0 8px; padding: 6px 10px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 8px; font-weight: 600 }
+.hcard dl { display: grid; grid-template-columns: 74px 1fr; gap: 3px 10px; margin: 0 0 6px } .hcard dt { color: var(--muted) } .hcard dd { margin: 0 }
+.hcard .collected { margin: 4px 0 8px; padding-left: 18px; color: var(--ink-2) }
+.hcard details { margin-bottom: 10px; color: var(--ink-2) } .hcard details p { margin: 4px 0 } .hcard summary { cursor: pointer; color: var(--accent-text); font-weight: 600 }
+.badge.b-Emergency { background: var(--bad); color: #fff; border-color: var(--bad) } .badge.b-Urgent { background: var(--warn-50); color: var(--warn) } .badge.b-Routine { color: var(--muted) }
+td.ellip { max-width: 360px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+/* test bench */
+.kpis.bench { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) }
+.kpis.bench .n small { font-size: 15px; color: var(--muted); font-family: inherit; font-weight: 500 }
+.bbar { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; font-size: 13.5px; padding: 4px 0 }
+.bbar b { text-align: right; font-variant-numeric: tabular-nums }
+.track { height: 8px; border-radius: 999px; background: var(--surface-3); overflow: hidden }
+.fill { height: 100%; background: var(--ok); border-radius: 999px; transition: width .6s var(--ease) } .fill.part { background: var(--warn) }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; overflow: hidden }
+.seg button { border: 0; border-radius: 0; box-shadow: none; min-height: 32px; padding: 4px 14px; font-size: 13px; background: var(--surface) } .seg button.on { background: var(--accent); color: var(--on-accent) }
+.bench-table tr.clickable { cursor: pointer; animation: fade .25s var(--ease) both } .bench-table tr.clickable:hover td { background: var(--surface-2) }
+.bench-table .small, .detail .small { font-size: 12px }
+.failrow td { background: var(--warn-50) }
+.pass { color: var(--ok); font-weight: 700 } .fail { color: var(--bad); font-weight: 700 } .esc { color: var(--bad); font-weight: 600 }
+.detail td { background: var(--surface-2) }
+.mini-transcript { display: flex; flex-direction: column; gap: 4px; margin: 8px 0 } .mini-transcript p { margin: 0; font-size: 13px } .mini-transcript b { display: inline-block; min-width: 100px; color: var(--muted); font-weight: 600 }
+.mini-transcript p.caller b { color: var(--accent-text) }
+
+/* patient: call the hospital */
+.dialer { max-width: 560px; margin: 0 auto 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 32px 28px }
+.dialer h2 { margin: 4px 0 0 } .dialer p { margin: 0; max-width: 440px } .dialer .small, .patientcall .small { font-size: 12.5px }
+.dial-ic { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-50); color: var(--accent-text) }
+.dial-ic .ic { width: 30px; height: 30px } .dial-ic.sm { width: 34px; height: 34px } .dial-ic.sm .ic { width: 18px; height: 18px }
+.dial-lang { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin: 4px 0 } .dial-lang select { width: auto; min-height: 36px; padding: 4px 10px }
+button.call-btn { min-height: 48px; padding: 10px 26px; font-size: 15px; border-radius: 999px }
+.patientcall { max-width: 820px; margin: 0 auto 16px; min-height: 560px }
+.engine { font-size: 12px; padding: 6px 18px 0 }
+.escbar.patient { align-items: center } .escbar.patient > div { flex: 1 } .escbar.patient a { color: inherit; font-weight: 700 }
+a.callnow { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 14px; border-radius: 8px; background: var(--bad); color: #fff !important; text-decoration: none; font-size: 13px; font-weight: 700 }
+tr.clickable { cursor: pointer } tr.clickable:hover td { background: var(--surface-2) } tr.picked td { background: var(--accent-50) }

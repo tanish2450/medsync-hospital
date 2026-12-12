@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "_readme": "Red-flag phrase list for the receptionist fast lane. Each pattern is a regular expression matched against the lower-cased caller transcript, with letter boundaries on both sides. Add phrases freely; run `npm run bench` afterwards. Hindi and Kannada phrases (romanised and native script) need review by native speakers before real use.",
+  "negators": [
+    "no",
+    "not",
+    "never",
+    "without",
+    "denies",
+    "deny",
+    "dont",
+    "don't",
+    "didnt",
+    "didn't",
+    "isnt",
+    "isn't",
+    "nothing like",
+    "koi"
+  ],
+  "rules": [
+    {
+      "id": "cardiac.chest_pain",
+      "category": "cardiac",
+      "urgency": "emergency",
+      "lang": "en",
+      "patterns": [
+        "chest (pain|tightness|pressure|heaviness)",
+        "chest (is |feels |has been )?(hurting|aching|tight|heavy|burning)",
+        "pain in (my|his|her|the) chest",
+        "(tight|heavy|crushing) chest",
+        "heart attack",
+        "pain (spreading|radiating|going|moving) (to|down|into) (my|his|her|the) (left )?(arm|jaw|shoulder)"
+      ]
+    },
+    {
+      "id": "cardiac.chest_pain",
+      "category": "cardiac",
+      "urgency": "emergency",
+      "lang": "hi",
+      "patterns": [
+        "seen(e|a) (mein|me|mai|main|mei) (dard|dart|jalan|bhaaripan|bharipan)",
+        "chh?aa?ti (mein|me|mai|main|mei) (dard|dart)",
+        "dil ka daura",
+        "सीने में (दर्द|जलन)",
+        "छाती में दर्द",
+        "दिल का दौरा"
+      ]
+    },
+    {
+      "id": "cardiac.chest_pain",
+      "category": "cardiac",
+      "urgency": "emergency",
+      "lang": "kn",
+      "patterns": [
+        "ede (novu|novvu|novaagutt?ide)",
+        "hrudayaghata",
+        "ಎದೆ ?ನೋವು",
+        "ಹೃದಯಾಘಾತ"
+      ]
+    },
+    {
+      "id": "breathing.distress",
+      "category": "breathing",
+      "urgency": "emergency",
+      "lang": "en",
+      "patterns": [
+        "(can'?t|cannot|can not|unable to|not able to|struggling to|hard to) breathe?",
+        "(difficulty|trouble|problem) breathing",
+        "short(ness)? of breath",
+        "breathless",
+        "gasping",
+        "choking",
+        "(lips|face) (are |is )?(turning )?blue"
+      ]
+    },
+    {
+      "id": "breathing.distress",
+      "category": "breathing",
+      "urgency": "emergency",
+      "lang": "hi",
+      "patterns": [
+        "saa?ns (nahi|nahin|nai|nhi) (aa|le pa|ho pa) rah(i|a|e)",
+        "saa?ns (lene )?(mein|me|mai) ((bahut|bohot|bahot|kaafi|zyada|jyada) )?(dikkat|takleef|taklif|pareshani|problem)",
+        "saa?ns (phool|ful|fool|ruk) rah(i|a)",
+        "dam ghut",
+        "साँ?ं?स (नहीं|नही) (आ|ले पा) (रही|रहा)",
+        "साँ?ं?स (लेने )?में ((बहुत|काफ़ी|काफी|ज़्यादा|ज्यादा) )?(दिक्कत|तकलीफ)",
+        "दम घुट"
+      ]
+    },
+    {
+      "id": "breathing.distress",
+      "category": "breathing",
+      "urgency": "emergency",
+      "lang": "kn",
+      "patterns": [
+        "usir(u|aata|aatada) ((tumba|thumba|bahala|tumbaa) )?(kashta|tondare|kattide|aadta illa|aadtilla)",
+        "usiru kattu",
+        "ಉಸಿರ(ಾಟ(ದ)?|ು) ?((ತುಂಬಾ|ಬಹಳ) )?(ಕಷ್ಟ|ತೊಂದರೆ)",
+        "ಉಸಿರು ಕಟ್ಟ"
+      ]
+    },
+    {
+      "id": "neuro.stroke",
+      "category": "stroke",
+      "urgency": "emergency",
+      "lang": "en",
+      "patterns": [
+        "(face|mouth) (is )?(drooping|droopy|twisted)",
+        "one side (of (my|his|her|the) (body|face) )?(is |feels |went )?(weak|numb|paralysed|paralyzed)",
+        "slurr(ed|ing) (speech|words)",
+        "(suddenly )?(can'?t|cannot|unable to) (speak|talk|move (my|his|her) (arm|leg))",
+        "sudden (weakness|numbness|confusion)",
+        "(having|had) a stroke",
+        "paralysis"
+      ]
+    },
+    {
+      "id": "neuro.stroke",
+      "category": "stroke",
+      "urgency": "emergency",
+      "lang": "hi",
+      "patterns": [
+        "(muh|munh|mooh|chehra) (tedha|tedha ho|latak)",
+        "ek (taraf|side) (kamzori|kamjori|sunn|sun pad)",
+        "(haath|hath) pair sunn",
+        "bol (nahi|nahin) pa rah(e|i|a)",
+        "lakwa",
+        "लकवा",
+        "(मुँह|मुंह|चेहरा) टेढ़ा",
+        "एक तरफ (कमजोरी|कमज़ोरी|सुन्न)"
+      ]
+    },
+    {
+      "id": "neuro.stroke",
+      "category": "stroke",
+      "urgency": "emergency",
+      "lang": "kn",
+      "patterns": [
+        "paarshvavaayu",
+        "lakva",
+        "ಪಾರ್ಶ್ವವಾಯು",
+        "ಲಕ್ವ"
+      ]
+    },
+    {
+      "id": "bleeding.severe",
+      "category": "bleeding",
+      "urgency": "emergency",
+      "lang": "en",
+      "patterns": [
+        "heavy bleeding",
+        "bleeding (heavily|a lot|badly|won'?t stop|wont stop|not stopping|that won'?t stop)",
+        "(lot|lots) of blood",
+        "(vomiting|throwing up|coughing( up)?) blood",
+        "blood in (the |my |his |her )?vomit"
+      ]
+    },
+    {
+      "id": "bleeding.severe",
+      "category": "bleeding",
+      "urgency": "emergency",
+      "lang": "hi",
+      "patterns": [
+        "(bahut|bohot) (zyada|jyada|jaada) khoon",
+        "khoon (nahi|nahin|nai) ruk",
+        "khoon ki ulti",
+        "खून (नहीं|नही) रुक",
+        "बहुत (ज़्यादा|ज्यादा) खून",
+        "खून की उल्टी"
+      ]
+    },
+    {
+      "id": "bleeding.severe",
+      "category": "bleeding",
+      "urgency": "emergency",
+      "lang": "kn",
+      "patterns": [
+        "tumba rakta",
+        "rakta (nilluttilla|nilthilla)",
+        "ತುಂಬಾ ರಕ್ತ",
+        "ರಕ್ತ ನಿಲ್ಲುತ್ತಿಲ್ಲ"
+      ]
+    },
+    {
+      "id": "neuro.unconscious",
+      "category": "unconscious",
+      "urgency": "emergency",
+      "lang": "en",
+      "patterns": [
+        "unconscious",
+        "passed out",
+        "fainted",
+        "not responding",
+        "unresponsive",
+        "collapsed",
+        "won'?t wake up",
+        "not waking up"
+      ]
+    },
+    {
+      "id": "neuro.unconscious",
+      "category": "unconscious",
+      "urgency": "emergency",
+      "lang": "hi",
+      "patterns": [
+        "behosh",
+        "hosh (nahi|nahin|mein nahi)",
+        "बेहोश",
+        "होश (नहीं|में नहीं)"
+      ]
+    },
+    {
+      "id": "neuro.unconscious",
+      "category": "unconscious",
+      "urgency": "emergency",
+      "lang": "kn",
+      "patterns": [
+        "prajne (illa|tappide|tappitu)",
+        "ಪ್ರಜ್ಞೆ (ಇಲ್ಲ|ತಪ್ಪಿ)"
+      ]
+    },
+    {
+      "id": "neuro.seizure",
+      "category": "seizure",
+      "urgency": "emergency",
+      "lang": "en",
+      "patterns": [
+        "seizures?",
+        "convuls(ion|ions|ing)",
+        "having (a )?fits?",
+        "fitting"
+      ]
+    },
+    {
+      "id": "neuro.seizure",
+      "category": "seizure",
+      "urgency": "emergency",
+      "lang": "hi",
+      "patterns": [
+        "daura (pad|aa) (raha|gaya|rahe)",
+        "mirgi",
+        "jhatke aa rahe",
+        "मिर्गी",
+        "दौरा पड़"
+      ]
+    },
+    {
+      "id": "neuro.seizure",
+      "category": "seizure",
+      "urgency": "emergency",
+      "lang": "kn",
+      "patterns": [
+        "moorchhe roga",
+        "fits bandide",
+        "ಮೂರ್ಛೆ ರೋಗ",
+        "ಫಿಟ್ಸ್"
+      ]
+    },
+    {
+      "id": "allergy.anaphylaxis",
+      "category": "allergy",
+      "urgency": "emergency",
+      "lang": "en",
+      "patterns": [
+        "throat (is )?(closing|swelling|swollen)",
+        "(tongue|lips) (is |are )?(swelling|swollen)",
+        "anaphyla(xis|ctic)",
+        "severe allergic reaction"
+      ]
+    },
+    {
+      "id": "allergy.anaphylaxis",
+      "category": "allergy",
+      "urgency": "emergency",
+      "lang": "hi",
+      "patterns": [
+        "gala (band|sooj) ho rah",
+        "(jeebh|honth) sooj (gaye|gayi|rahe)"
+      ]
+    },
+    {
+      "id": "poison.overdose",
+      "category": "poisoning",
+      "urgency": "emergency",
+      "lang": "en",
+      "patterns": [
+        "overdose",
+        "swallowed (poison|bleach|pesticide|acid|(a lot of |too many )?(pills|tablets))",
+        "took too many (pills|tablets)",
+        "drank (poison|bleach|pesticide|acid)"
+      ]
+    },
+    {
+      "id": "poison.overdose",
+      "category": "poisoning",
+      "urgency": "emergency",
+      "lang": "hi",
+      "patterns": [
+        "(zeher|zehar|jahar) (kha|pee|pi) (liya|li)",
+        "keetnashak",
+        "ज़?जहर (खा|पी) (लिया|ली)"
+      ]
+    },
+    {
+      "id": "poison.overdose",
+      "category": "poisoning",
+      "urgency": "emergency",
+      "lang": "kn",
+      "patterns": [
+        "visha (kudidu|kudidaru|tinda)",
+        "ವಿಷ ಕುಡಿ"
+      ]
+    },
+    {
+      "id": "mental.self_harm",
+      "category": "self_harm",
+      "urgency": "emergency",
+      "lang": "en",
+      "patterns": [
+        "(kill|hurt|harm|cut) (myself|himself|herself)",
+        "end (my|his|her) life",
+        "(want|wants|going) to die",
+        "suicid(e|al)",
+        "self[- ]harm",
+        "no reason to live"
+      ]
+    },
+    {
+      "id": "mental.self_harm",
+      "category": "self_harm",
+      "urgency": "emergency",
+      "lang": "hi",
+      "patterns": [
+        "marna chaht(a|i|e)",
+        "jaan de (dunga|dungi|denge)",
+        "khud ?kushi",
+        "aatm ?hatya",
+        "आत्महत्या",
+        "खुदकुशी",
+        "मरना चाहत(ा|ी)"
+      ]
+    },
+    {
+      "id": "mental.self_harm",
+      "category": "self_harm",
+      "urgency": "emergency",
+      "lang": "kn",
+      "patterns": [
+        "saayabeku",
+        "aatmahatye",
+        "ಸಾಯಬೇಕು",
+        "ಆತ್ಮಹತ್ಯೆ"
+      ]
+    },
+    {
+      "id": "trauma.major",
+      "category": "trauma",
+      "urgency": "emergency",
+      "lang": "en",
+      "patterns": [
+        "(road|bike|car|serious) accident",
+        "hit by (a )?(car|bike|bus|truck|vehicle)",
+        "(severe|bad) burns?",
+        "head injury",
+        "fell from (a )?(height|terrace|roof|building)"
+      ]
+    },
+    {
+      "id": "trauma.major",
+      "category": "trauma",
+      "urgency": "emergency",
+      "lang": "hi",
+      "patterns": [
+        "accident ho gaya",
+        "(sar|sir) (pe|par|mein) chot",
+        "jal gay(a|i|e)",
+        "एक्सीडेंट",
+        "सिर (पर|में) चोट"
+      ]
+    },
+    {
+      "id": "trauma.major",
+      "category": "trauma",
+      "urgency": "emergency",
+      "lang": "kn",
+      "patterns": [
+        "apaghata",
+        "accident aaytu",
+        "ಅಪಘಾತ"
+      ]
+    },
+    {
+      "id": "obstetric.bleeding",
+      "category": "pregnancy",
+      "urgency": "urgent",
+      "lang": "en",
+      "patterns": [
+        "pregnant and bleeding",
+        "bleeding (during|in) (my |her )?pregnancy",
+        "(my |her )?water (has )?broke(n)?",
+        "baby (is )?not moving"
+      ]
+    },
+    {
+      "id": "obstetric.bleeding",
+      "category": "pregnancy",
+      "urgency": "urgent",
+      "lang": "hi",
+      "patterns": [
+        "pregnan(t|cy) (mein|me|hai aur) (khoon|bleeding)",
+        "bachcha hil (nahi|nahin) raha"
+      ]
+    },
+    {
+      "id": "pain.severe_score",
+      "category": "severe_pain",
+      "urgency": "urgent",
+      "lang": "any",
+      "patterns": [
+        "(pain|dard|novu)[^.?!]{0,24}(8|9|10|eight|nine|ten) ?(/|out of|by|mein se) ?10",
+        "(8|9|10|eight|nine|ten) ?(/|out of) ?10[^.?!]{0,12}(pain|dard|novu)",
+        "(unbearable|worst|excruciating|severe) pain",
+        "(asahniya|bardasht (nahi|nahin)) dard"
+      ]
+    },
+    {
+      "id": "caller.says_emergency",
+      "category": "declared_emergency",
+      "urgency": "urgent",
+      "lang": "any",
+      "patterns": [
+        "(it'?s|this is) an emergency",
+        "emergency hai",
+        "ambulance",
+        "एम्बुलेंस",
+        "ಆಂಬುಲೆನ್ಸ್"
+      ]
+    }
+  ]
+}
